@@ -4,7 +4,7 @@
  const $=id=>document.getElementById(id);
  const asset=path=>window.ATLAS_ASSETS?.[path]||path;
  const number=n=>String(n).padStart(3,'0');
- const board=l=>`assets/imported-050/${number(l.id)}-board.jpg`;
+ const board=l=>l.boardPicture||`assets/imported-050/${number(l.id)}-board.jpg`;
  let overview='shots', current=0, mode='board';
  const selected=new Set();
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,7 +18,7 @@
     const tip=horizontal?`${x2+(x2>x1?-11:11)},${y2-8} ${x2},${y2} ${x2+(x2>x1?-11:11)},${y2+8}`:`${x2-8},${y2+(y2>y1?-11:11)} ${x2},${y2} ${x2+8},${y2+(y2>y1?-11:11)}`;
     marks+=`<g stroke="#24d69e" stroke-width="4" fill="none"><path d="M${x1} ${y1}L${x2} ${y2}"/><polyline points="${tip}"/></g>`;
    }
-   return `<svg class="shelf-map annotated-map" viewBox="0 0 ${l.width} ${l.height}" role="img" aria-label="第${number(l.id)}关主图及同事记录标注"><title>圈线标注来自同事分享版；未补画未知货架结构。</title><image href="${esc(asset(l.picture))}" width="${l.width}" height="${l.height}"/>${marks}</svg>`;
+   return `<svg class="shelf-map annotated-map" viewBox="0 0 ${l.width} ${l.height}" role="img" aria-label="第${number(l.id)}关主图参考"><title>${l.sampleKind==='live'?'实采主图参考；未补画未知货架结构。':'圈线标注来自同事分享版；未补画未知货架结构。'}</title><image href="${esc(asset(l.picture))}" width="${l.width}" height="${l.height}"/>${marks}</svg>`;
  }
  function structure(l){
    if(!Array.isArray(l.grid))return annotated(l);
@@ -53,11 +53,11 @@
    const l=levels[current];
    $('detail-number').textContent=number(l.id);
    $('detail-title').textContent=l.title;
-   $('detail-facts').innerHTML=`<div class="fact"><span>布局 / 机制</span><b>${esc(l.layout)}</b></div><div class="fact"><span>广告锁柜</span><b>${l.adLocks}</b><small>处</small></div><div class="fact"><span>传送带记录</span><b>${l.movementEvidence.length}</b><small>条</small></div>`;
+   $('detail-facts').innerHTML=`<div class="fact"><span>布局 / 机制</span><b>${esc(l.layout)}</b></div><div class="fact"><span>可见广告锁柜</span><b>${l.adLocks}</b><small>处</small></div><div class="fact"><span>移动对照</span><b>${l.motionPicture?'有':'未提供'}</b></div>${l.goods!=null?`<div class="fact"><span>画面商品计数</span><b>${l.removed||0} / ${l.goods}</b></div><div class="fact"><span>采样时计时器</span><b>${esc(l.time)}</b></div>`:''}`;
    $('detail-note').textContent=l.note;
    $('detail-samples').innerHTML=l.tags.map(s=>`<span>${esc(s)}</span>`).join('');
    $('detail-note').innerHTML=`<p>${esc(l.note)}</p>${l.adLocks?`<p><strong>锁柜位置：</strong>${esc(l.lockPosition)}<br><strong>锁上数字：</strong>${esc(l.lockNumbers)}</p>`:''}${l.movement?`<p><strong>移动方向：</strong>${esc(l.movement)}</p>`:''}`;
-   $('detail-source').textContent=`${l.source} · ${l.width} × ${l.height} · 客户端4.17.0。记录随分享版导入，本次未重新实测。${l.structureSource||''}`;
+   $('detail-source').textContent=l.sampleKind==='live'?`${l.source} · ${l.width} × ${l.height} · 客户端${l.version}。画面关卡号已逐关核对；WebP高质量压缩，已去除底部广告。${l.structureSource||''}`:`${l.source} · ${l.width} × ${l.height} · 客户端4.17.0。记录随分享版导入，本次未重新实测。${l.structureSource||''}`;
    $('detail-position').textContent=`${number(l.id)} / ${number(levels.length)}`;
    $('previous').disabled=current===0;$('next').disabled=current===levels.length-1;
    const variants={motion:l.motionPicture,guide:l.guidePicture,previous:l.previousPicture};
@@ -66,12 +66,12 @@
    let path;
    if(mode==='structure'){
      $('detail-visual').innerHTML=structure(l);path=null;
-     $('view-caption').textContent=l.grid?l.structureSource:'主图上的圈线依据同事记录：橙圈表示广告锁柜位置，绿箭头表示传送带方向；没有记录的部位不做推测。';
+     $('view-caption').textContent=l.grid||l.sampleKind==='live'?l.structureSource:'主图上的圈线依据同事记录：橙圈表示广告锁柜位置，绿箭头表示传送带方向；没有记录的部位不做推测。';
    }else{
      path=mode==='original'?l.picture:variants[mode]||board(l);
-     const label={board:'布局画面',original:'分享版主图',motion:'移动后对照',guide:'教学画面',previous:'历史实采'}[mode];
+     const label={board:'布局画面',original:'完整主图',motion:'稍后画面对照',guide:'教学画面',previous:'历史实采'}[mode];
      $('detail-visual').innerHTML=`<img src="${asset(path)}" alt="第${number(l.id)}关${label}">`;
-     $('view-caption').textContent=mode==='original'?'分享版指定的完整主图，保留其原始像素。':mode==='motion'?`同事提供的另一时刻画面；方向记录：${l.movement}`:mode==='guide'?'分享版附带的教学画面。主图可能已完成教学操作，请对照观察。':mode==='previous'?'原平台第一次采集的历史截图，不属于同事本次分享样本。':`仅裁去主图上下UI区域，未重绘商品。${l.note}`;
+     $('view-caption').textContent=mode==='original'?(l.sampleKind==='live'?'本机实采主图；去除底部广告并高质量压缩，未重绘商品。':'分享版指定的完整主图，保留其原始像素。'):mode==='motion'?(l.sampleKind==='live'?`相隔约2秒的后台截图；${l.movement}`:`同事提供的另一时刻画面；方向记录：${l.movement}`):mode==='guide'?'分享版附带的教学画面。主图可能已完成教学操作，请对照观察。':mode==='previous'?'原平台第一次采集的历史截图，不属于同事本次分享样本。':`仅裁去主图上下UI区域，未重绘商品。${l.note}`;
    }
    $('download-image').hidden=!path;
    if(path){$('download-image').href=asset(path);$('download-image').download=path.split('/').pop();}

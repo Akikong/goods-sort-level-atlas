@@ -1,0 +1,25 @@
+/* Expansion layer: larger three-digit identifiers and 50-level browsing. */
+.card-ident{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 14px 12px;background:#fff}
+.card-ident .card-index{position:static;display:block;width:auto;height:auto;min-width:0;border:0;box-shadow:none;background:none;border-radius:0;font-size:36px;font-weight:750;line-height:1;letter-spacing:1.5px;font-variant-numeric:tabular-nums;color:var(--green)}
+.card-source{font-size:10px;color:var(--muted);text-align:right}
+.library-tools{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 18px;font-size:12px;color:var(--muted)}
+.library-tools label{display:flex;align-items:center;gap:10px}
+.library-tools select,.library-tools input{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 12px;min-height:36px}
+.library-tools input{width:115px}
+#visible-count{margin-left:auto;font-variant-numeric:tabular-nums}
+.intro-art{padding:28px;gap:22px}.art-label{font-size:39px}
+#detail-number{display:block;font-size:48px;line-height:1;font-weight:750;letter-spacing:2px;font-variant-numeric:tabular-nums;color:var(--green)}
+.dialog-head h2{font-size:20px;margin-top:10px}.dialog-head{padding-top:20px;padding-bottom:20px}
+.detail-section p+p{margin-top:12px}.detail-section strong{font-weight:600;color:var(--ink)}
+.viewer-toolbar .segmented{flex:1}.viewer-toolbar{align-items:flex-start}
+[hidden]{display:none!important}
+.card-image{height:250px;background:#e4c8a8}.card-image .map-wrap{padding:9px}
+.card-image .map-wrap:has(.annotated-map){padding:0;background:#e4c8a8}
+#detail-visual:has(.annotated-map){padding:0;background:#e4c8a8}
+.compare-number{display:block;font-size:34px;font-weight:750;letter-spacing:1px;line-height:1;color:var(--green);margin-bottom:12px;font-variant-numeric:tabular-nums}
+.compare-item .compare-map:has(.annotated-map){padding:0;background:#e4c8a8}
+.compare-item .compare-photo{height:310px}.compare-item .compare-map{height:250px}
+.level-card .card-sub{min-height:18px}.level-card .card-bottom>span{max-width:70%;line-height:1.5}
+@media(max-width:1150px){.card-image{height:250px}.intro-art{display:none}}
+@media(max-width:600px){.card-ident{padding:13px 10px 10px}.card-ident .card-index{font-size:32px}.card-source{font-size:9px}.card-image{height:225px}.library-tools{gap:12px;align-items:flex-start}.library-tools label{gap:7px;flex-wrap:wrap}.library-tools input{width:105px}.library-tools select,.library-tools input{font-size:16px}#visible-count{margin-left:0;width:100%}#detail-number{font-size:40px}.dialog-head h2{font-size:17px}.compare-number{font-size:30px}.compare-item .compare-photo{height:235px}}
+@media(max-width:360px){.card-image{height:190px}.card-source{max-width:45px}.card-ident .card-index{font-size:30px}.library-tools label{width:100%;justify-content:space-between}.library-tools input,.library-tools select{width:160px}}

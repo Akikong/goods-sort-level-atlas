@@ -1,6 +1,10 @@
-# Goods Sort 在线关卡图鉴
+# 多产品在线关卡图鉴
 
 前200关的静态浏览平台，关卡编号为001–200，支持图片放大、机制筛选、教学/移动对照和2–4关并排比较。不需要后端、数据库或API密钥。
+
+新增产品切换：Goods Sort 已收录200关；GoodsOrder 是 Item Escape 在本平台的名称，当前已建立独立入口，但因尚未取得跳关入口，正式图库为0/200、显示待采集。切换产品会清空当前筛选和比较选择，防止混用数据。
+
+可使用 `?product=goodssort` 或 `?product=goodsorder` 分享指定产品。页脚 JSON 下载随当前产品切换；同事原始 CSV 只属于 Goods Sort。
 
 在线地址：https://akikong.github.io/goods-sort-level-atlas/
 

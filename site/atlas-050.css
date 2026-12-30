@@ -1,4 +1,8 @@
-/* Expansion layer: larger three-digit identifiers and 50-level browsing. */
+/* Larger three-digit identifiers and product-specific browsing. */
+.product-switcher{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:28px;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.product-switcher>div{display:flex;align-items:center;gap:16px;min-width:0}.product-switcher label{font-size:12px;color:var(--muted);white-space:nowrap}.product-switcher select{font:inherit;font-weight:650;color:var(--green);border:1px solid var(--line);border-radius:7px;padding:9px 12px;background:var(--paper);max-width:100%}.product-switcher p{font-size:12px;color:var(--muted)}
+.product-switcher~.intro{padding-top:36px}.art-label b{font:inherit}.empty-product{grid-column:1/-1;padding:44px 24px;border:1px dashed #c7d5c5;background:#f0f4ec;border-radius:12px;text-align:center}.empty-product h3{font-size:20px;margin-bottom:12px}.empty-product p{max-width:660px;margin:auto;font-size:13px;color:var(--muted);line-height:1.9}
+@media(max-width:600px){.product-switcher{align-items:flex-start;flex-direction:column;padding:16px;margin-top:20px}.product-switcher>div{width:100%;justify-content:space-between;gap:10px}.product-switcher select{font-size:14px;min-width:0;max-width:78%}.product-switcher~.intro{padding-top:26px}}
 .card-ident{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 14px 12px;background:#fff}
 .card-ident .card-index{position:static;display:block;width:auto;height:auto;min-width:0;border:0;box-shadow:none;background:none;border-radius:0;font-size:36px;font-weight:750;line-height:1;letter-spacing:1.5px;font-variant-numeric:tabular-nums;color:var(--green)}
 .card-source{font-size:10px;color:var(--muted);text-align:right}

@@ -10,9 +10,9 @@ window.ATLAS_PRODUCTS = {
   goodsorder: {
     id: 'goodsorder', name: 'GoodsOrder', sourceName: 'Item Escape', version: '2.7.0', target: 200,
     levels: window.GOODSORDER_LEVELS, meta: window.GOODSORDER_META,
-    dataFile: 'products/goodsorder/collection.json', countNote: '目标200关 · 等待采集',
-    note: 'GoodsOrder 对应模拟器里的 Item Escape。已确认版本2.7.0；当前缺少可用的跳关入口，尚未建立001–200正式图库。',
+    dataFile: 'products/goodsorder/collection.json', countNote: '200关后台实采 · 逐关核对编号',
+    note: 'GoodsOrder 对应模拟器里的 Item Escape，版本2.7.0。001–200来自MuMu后台实采，关闭遮挡提示后截图并逐关核对编号。第001关为强制教学后3/9状态，另附操作前教学图；其余关卡未点击商品或使用道具。动态货架仅记录可见画面，不推测隐藏内容。',
     empty: 'GoodsOrder 关卡图待采集',
-    emptyDetail: '目标为001–200关。取得 Item Escape 的跳关入口后，将逐关实采并加入这里。当前没有用其他产品的图片或占位图代替。'
+    emptyDetail: '该产品数据尚未载入，请刷新页面。不会以其他产品的图片或占位图代替。'
   }
 };

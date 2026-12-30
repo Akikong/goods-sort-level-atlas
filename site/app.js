@@ -5,6 +5,8 @@
  const $=id=>document.getElementById(id);
  const asset=path=>window.ATLAS_ASSETS?.[path]||path;
  const number=n=>String(n).padStart(3,'0');
+ const lockSummary=l=>l.adLocks==null?'按实机画面记录':l.adLocks?`广告锁柜 ${l.adLocks} 处`:'无广告锁柜记录';
+ const motionLabel=l=>l.tags.includes('动态货架')?'动态货架':'传送带';
  const board=l=>l.boardPicture||`assets/imported-050/${number(l.id)}-board.jpg`;
  let overview='shots', current=0, mode='board';
  const selected=new Set();
@@ -42,7 +44,7 @@
    const tag=$('tag-filter').value,n=$('level-filter').value;
    const shown=levels.filter(l=>(!tag||l.tags.includes(tag))&&(!n||l.id===Number(n)));
    $('visible-count').textContent=`显示 ${shown.length} / ${levels.length} 关`;
-   $('level-grid').innerHTML=shown.map(l=>`<article class="level-card ${selected.has(l.id)?'selected':''}" data-id="${l.id}"><button type="button" class="card-open" data-open="${l.id}" aria-label="查看第${number(l.id)}关 ${esc(l.title)}"><div class="card-ident"><span class="card-index">${number(l.id)}</span><span class="card-source">${l.motionPicture?'含移动对照':l.guidePicture?'含教学原图':'实机主图'}</span></div><div class="card-image">${overview==='shots'?`<img src="${asset(board(l))}" alt="第${number(l.id)}关${esc(l.title)}的实机布局" loading="lazy">`:`<div class="map-wrap">${structure(l)}</div>`}</div><div class="card-content"><h3>${esc(l.title)}</h3><p class="card-sub">${l.adLocks?`广告锁柜 ${l.adLocks} 处`:'无广告锁柜记录'}${l.movement?' · 传送带':''}</p></div></button><div class="card-bottom"><span>${esc(l.feature)}</span><label><input type="checkbox" data-select="${l.id}" ${selected.has(l.id)?'checked':''} aria-label="选择第${number(l.id)}关进行比较">比较</label></div></article>`).join('')||(levels.length?'<p class="empty">没有匹配的关卡，请更换类型或清空编号。</p>':`<div class="empty-product"><h3>${esc(product.empty||'关卡图待采集')}</h3><p>${esc(product.emptyDetail||'尚无正式关卡图。')}</p></div>`);
+   $('level-grid').innerHTML=shown.map(l=>`<article class="level-card ${selected.has(l.id)?'selected':''}" data-id="${l.id}"><button type="button" class="card-open" data-open="${l.id}" aria-label="查看第${number(l.id)}关 ${esc(l.title)}"><div class="card-ident"><span class="card-index">${number(l.id)}</span><span class="card-source">${l.motionPicture?'含移动对照':l.guidePicture?'含教学原图':'实机主图'}</span></div><div class="card-image">${overview==='shots'?`<img src="${asset(board(l))}" alt="第${number(l.id)}关${esc(l.title)}的实机布局" loading="lazy">`:`<div class="map-wrap">${structure(l)}</div>`}</div><div class="card-content"><h3>${esc(l.title)}</h3><p class="card-sub">${lockSummary(l)}${l.movement?' · '+motionLabel(l):''}</p></div></button><div class="card-bottom"><span>${esc(l.feature)}</span><label><input type="checkbox" data-select="${l.id}" ${selected.has(l.id)?'checked':''} aria-label="选择第${number(l.id)}关进行比较">比较</label></div></article>`).join('')||(levels.length?'<p class="empty">没有匹配的关卡，请更换类型或清空编号。</p>':`<div class="empty-product"><h3>${esc(product.empty||'关卡图待采集')}</h3><p>${esc(product.emptyDetail||'尚无正式关卡图。')}</p></div>`);
  }
  function updateSelection(){
    $('compare-count').textContent=selected.size;
@@ -54,11 +56,11 @@
    const l=levels[current];
    $('detail-number').textContent=number(l.id);
    $('detail-title').textContent=l.title;
-   $('detail-facts').innerHTML=`<div class="fact"><span>布局 / 机制</span><b>${esc(l.layout)}</b></div><div class="fact"><span>可见广告锁柜</span><b>${l.adLocks}</b><small>处</small></div><div class="fact"><span>移动对照</span><b>${l.motionPicture?'有':'未提供'}</b></div>${l.goods!=null?`<div class="fact"><span>画面商品计数</span><b>${l.removed||0} / ${l.goods}</b></div><div class="fact"><span>采样时计时器</span><b>${esc(l.time)}</b></div>`:''}`;
+   $('detail-facts').innerHTML=`<div class="fact"><span>布局 / 机制</span><b>${esc(l.layout)}</b></div><div class="fact"><span>可见广告锁柜</span><b>${l.adLocks==null?'未统计':l.adLocks}</b>${l.adLocks==null?'':'<small>处</small>'}</div><div class="fact"><span>移动对照</span><b>${l.motionPicture?'有':'未提供'}</b></div>${l.goods!=null?`<div class="fact"><span>画面商品计数</span><b>${l.removed||0} / ${l.goods}</b></div>`:''}${l.time!=null?`<div class="fact"><span>采样时计时器</span><b>${esc(l.time)}</b></div>`:''}`;
    $('detail-note').textContent=l.note;
    $('detail-samples').innerHTML=l.tags.map(s=>`<span>${esc(s)}</span>`).join('');
    $('detail-note').innerHTML=`<p>${esc(l.note)}</p>${l.adLocks?`<p><strong>锁柜位置：</strong>${esc(l.lockPosition)}<br><strong>锁上数字：</strong>${esc(l.lockNumbers)}</p>`:''}${l.movement?`<p><strong>移动方向：</strong>${esc(l.movement)}</p>`:''}`;
-   $('detail-source').textContent=l.sampleKind==='live'?`${product.name} · ${l.source} · ${l.width} × ${l.height} · 客户端${l.version}。画面关卡号已逐关核对；WebP高质量压缩，已去除底部广告。${l.structureSource||''}`:`${product.name} · ${l.source} · ${l.width} × ${l.height} · 客户端${product.version}。记录随分享版导入，本次未重新实测。${l.structureSource||''}`;
+   $('detail-source').textContent=l.sampleKind==='live'?`${product.name} · ${l.source} · ${l.width} × ${l.height} · 客户端${l.version}。画面关卡号已逐关核对；WebP高质量压缩。${l.imageProcessing||'已去除底部广告。'}${l.structureSource||''}`:`${product.name} · ${l.source} · ${l.width} × ${l.height} · 客户端${product.version}。记录随分享版导入，本次未重新实测。${l.structureSource||''}`;
    $('detail-position').textContent=`${number(l.id)} / ${number(levels.length)}`;
    $('previous').disabled=current===0;$('next').disabled=current===levels.length-1;
    const variants={motion:l.motionPicture,guide:l.guidePicture,previous:l.previousPicture};
@@ -72,7 +74,7 @@
      path=mode==='original'?l.picture:variants[mode]||board(l);
      const label={board:'布局画面',original:'完整主图',motion:'稍后画面对照',guide:'教学画面',previous:'历史实采'}[mode];
      $('detail-visual').innerHTML=`<img src="${asset(path)}" alt="第${number(l.id)}关${label}">`;
-     $('view-caption').textContent=mode==='original'?(l.sampleKind==='live'?'本机实采主图；去除底部广告并高质量压缩，未重绘商品。':'分享版指定的完整主图，保留其原始像素。'):mode==='motion'?(l.sampleKind==='live'?`相隔约2秒的后台截图；${l.movement}`:`同事提供的另一时刻画面；方向记录：${l.movement}`):mode==='guide'?'分享版附带的教学画面。主图可能已完成教学操作，请对照观察。':mode==='previous'?'原平台第一次采集的历史截图，不属于同事本次分享样本。':`仅裁去主图上下UI区域，未重绘商品。${l.note}`;
+     $('view-caption').textContent=mode==='original'?(l.sampleKind==='live'?`本机实采主图；${l.imageProcessing||'去除底部广告。'}高质量压缩，未重绘商品。`:'分享版指定的完整主图，保留其原始像素。'):mode==='motion'?(l.sampleKind==='live'?`稍后截取的后台画面；${l.movement}`:`同事提供的另一时刻画面；方向记录：${l.movement}`):mode==='guide'?(l.product==='goodsorder'?'本机实采的操作前强制教学画面；主图为完成第一步教学后的3/9状态。':'分享版附带的教学画面。主图可能已完成教学操作，请对照观察。'):mode==='previous'?'原平台第一次采集的历史截图，不属于同事本次分享样本。':`仅裁去主图上下UI区域，未重绘商品。${l.note}`;
    }
    $('download-image').hidden=!path;
    if(path){$('download-image').href=asset(path);$('download-image').download=path.split('/').pop();}
